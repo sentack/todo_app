@@ -21,6 +21,10 @@ const root = a.slice(0, i).join(sep) || sep;
 const nextConfig = {
   turbopack: { root },
   outputFileTracingRoot: root,
+  experimental: {
+    // One build worker: the host caps processes+threads at 100.
+    cpus: 1,
+  },
 };
 
 export default nextConfig;
